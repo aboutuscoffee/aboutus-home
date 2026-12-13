@@ -55,7 +55,15 @@ const APPS = [
   },
 ];
 
+import { useEffect } from 'react';
+
 export default function App() {
+  useEffect(() => {
+    if ('caches' in window) {
+      caches.keys().then(names => Promise.all(names.map(n => caches.delete(n))));
+    }
+  }, []);
+
   return (
     <div className="min-h-screen bg-[#f4efe9] flex flex-col items-center px-4 py-10">
       <div className="text-center mb-8">
